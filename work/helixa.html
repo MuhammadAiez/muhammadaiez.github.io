@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helixa DNA loop</title>
+<meta name="claude:search" content="A seamless 6-second looping 3D DNA double helix rendered live in WebGL, shown as the hero banner of an invented biotech company called Helixa Bio. Glowing base pairs turn slowly on a deep teal ground; switch between the full website hero and the loop on its own, and between two colourways. Like a science website header animation or Lottie-style background loop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04191c;--ink:#e9fbf7;--mute:#9cc4bd;--acc:#5ef2d0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ui{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:18px max(5vw,16px);pointer-events:none}
+nav{display:flex;align-items:center;gap:20px;pointer-events:auto}
+.logo{font-weight:700;font-size:22px}
+nav span{margin-left:auto;color:var(--mute);font-size:14px}
+.copy{margin:auto 0;max-width:520px;transition:opacity .4s}
+h1{font-size:clamp(38px,5.6vw,68px);line-height:1.04;font-weight:700;margin:0 0 16px}
+p{color:var(--mute);font-size:18px;margin:0 0 24px;max-width:40ch}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--acc);color:#02201b;font-weight:700;text-decoration:none;pointer-events:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;pointer-events:auto}
+.ctl button{background:#ffffff14;color:var(--ink);border:1px solid #ffffff2a;border-radius:999px;font:500 14px Outfit,sans-serif;padding:0 18px;min-height:44px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:#04191c}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+small{color:var(--mute);font-size:13px;align-self:center}
+body.loop .copy,body.loop nav{opacity:0}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="Turning 3D DNA double helix"></canvas>
+<div class="ui">
+<nav><span class="logo">Helixa Bio</span><span>Research · Platform · Careers</span></nav>
+<div class="copy">
+<h1>Reading the genome, one base at a time.</h1>
+<p>Helixa turns raw sequencing data into answers your lab can act on the same week.</p>
+<a class="cta" href="#">See the platform</a>
+</div>
+<div class="ctl">
+<button id="mode" aria-pressed="false">Loop only</button>
+<button data-c="0" aria-pressed="true">Teal</button><button data-c="1" aria-pressed="false">Coral</button>
+<small>Helixa Bio is an invented brand. The helix loops every 6 seconds.</small>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script>
+{
+const canvas=document.getElementById('gl');
+document.querySelector('.cta').addEventListener('click',e=>e.preventDefault());
+document.getElementById('mode').addEventListener('click',e=>{const on=document.body.classList.toggle('loop');e.currentTarget.setAttribute('aria-pressed',on)});
+if(window.THREE){
+const T=THREE,R=new T.WebGLRenderer({canvas,antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;
+const S=new T.Scene();S.background=new T.Color('#04191c');S.fog=new T.Fog('#04191c',8,18);
+const cam=new T.PerspectiveCamera(35,1,0.1,60);cam.position.set(0,0,12);
+S.add(new T.HemisphereLight(0xcffff4,0x022,0.9));const dl=new T.DirectionalLight(0xffffff,1.2);dl.position.set(4,6,8);S.add(dl);
+const pal=[{a:'#5ef2d0',b:'#3aa0ff',r:'#b8fff0',bg:'#04191c'},{a:'#ff7a59',b:'#ffd166',r:'#ffe3d6',bg:'#1c0c08'}];
+const N=44,len=14,rad=1.6,turns=2.2;
+const sg=new T.SphereGeometry(0.17,20,14),ma=new T.MeshStandardMaterial({roughness:0.25,metalness:0.1,emissiveIntensity:0.6}),mb=ma.clone();
+const A=new T.InstancedMesh(sg,ma,N),B=new T.InstancedMesh(sg,mb,N);
+const rg=new T.CylinderGeometry(0.045,0.045,1,8);rg.rotateZ(Math.PI/2);const mr=new T.MeshStandardMaterial({roughness:0.4,transparent:true,opacity:0.85});
+const Rg=new T.InstancedMesh(rg,mr,N);
+const helix=new T.Group();helix.add(A,B,Rg);S.add(helix);
+const gc=document.createElement('canvas');gc.width=gc.height=64;const gx=gc.getContext('2d'),gg=gx.createRadialGradient(32,32,0,32,32,32);gg.addColorStop(0,'rgba(255,255,255,.9)');gg.addColorStop(1,'rgba(255,255,255,0)');gx.fillStyle=gg;gx.fillRect(0,0,64,64);
+const glowTex=new T.CanvasTexture(gc);
+const pg=new T.BufferGeometry(),pp=new Float32Array(N*2*3);pg.setAttribute('position',new T.BufferAttribute(pp,3));
+const glow=new T.Points(pg,new T.PointsMaterial({size:0.9,map:glowTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0.35}));helix.add(glow);
+const dust=new T.BufferGeometry(),dp=new Float32Array(400*3);for(let i=0;i<400;i++){dp[i*3]=(Math.random()-.5)*26;dp[i*3+1]=(Math.random()-.5)*16;dp[i*3+2]=(Math.random()-.5)*10-2}dust.setAttribute('position',new T.BufferAttribute(dp,3));
+const dm=new T.PointsMaterial({size:0.06,transparent:true,opacity:0.5});S.add(new T.Points(dust,dm));
+function colour(i){const p=pal[i];ma.color.set(p.a);ma.emissive.set(p.a);mb.color.set(p.b);mb.emissive.set(p.b);mr.color.set(p.r);dm.color.set(p.a);S.background.set(p.bg);S.fog.color.set(p.bg);document.body.style.background=p.bg}
+colour(0);
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));colour(+b.dataset.c)}));
+const m=new T.Matrix4(),q=new T.Quaternion(),v=new T.Vector3(),one=new T.Vector3(1,1,1),LOOP=6;
+function build(t){const ph=t/LOOP*Math.PI*2;
+ for(let i=0;i<N;i++){const y=(i/(N-1)-0.5)*len,a=i/N*turns*Math.PI*2+ph,ca=Math.cos(a),sa=Math.sin(a);
+  const s=1+0.12*Math.sin(ph*2+i*0.6);v.set(ca*rad,y,sa*rad);m.compose(v,q.identity(),one.clone().multiplyScalar(s));A.setMatrixAt(i,m);pp.set([v.x,v.y,v.z],i*6);
+  v.set(-ca*rad,y,-sa*rad);m.compose(v,q.identity(),one.clone().multiplyScalar(s));B.setMatrixAt(i,m);pp.set([v.x,v.y,v.z],i*6+3);
+  q.setFromAxisAngle(new T.Vector3(0,1,0),-a);m.compose(new T.Vector3(0,y,0),q,new T.Vector3(rad*2,1,1));Rg.setMatrixAt(i,m)}
+ A.instanceMatrix.needsUpdate=B.instanceMatrix.needsUpdate=Rg.instanceMatrix.needsUpdate=true;pg.attributes.position.needsUpdate=true}
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const wide=w>820&&!document.body.classList.contains('loop');helix.position.x=wide?3.2:0;helix.rotation.z=wide?-0.5:-0.35}
+addEventListener('resize',size);document.getElementById('mode').addEventListener('click',size);size();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();
+function tick(now){const t=still?1.5:((now-t0)/1000)%LOOP;build(t);R.render(S,cam);requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+}
+}
+</script>
+</body>
+</html>

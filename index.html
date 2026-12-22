@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aiez · motion lab | Motion graphics and WebGL for product launches</title>
+<meta name="description" content="Logo reveals, 15 to 60 second product films and interactive WebGL hero sections for startups and product brands. Every sample runs live in your browser.">
+<meta property="og:title" content="Aiez · motion lab">
+<meta property="og:description" content="Motion graphics written in code: logo reveals, launch films and WebGL heroes for product brands.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1b1fd8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<nav><div class="in"><a class="logo" href="#hero">Aiez · motion lab</a><a href="#work">Work</a><a href="#services">Packages</a><a href="#process">Process</a><a class="navcta" href="#contact">Start a project</a></div></nav>
+
+<header id="hero">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="in band">
+<p class="kicker">Motion design · WebGL · launch films</p>
+<h1>Motion graphics, written in code.</h1>
+<p class="lede">I make logo reveals, 15 to 60 second product films and interactive 3D hero sections for startups and product brands. You get MP4s in every size your channels need, or live code that drops into your site.</p>
+<div class="btns"><a class="btn solid" href="#work">Watch the work</a><a class="btn" href="#contact">Send a brief</a></div>
+<ul class="proof"><li><b>10</b> live samples</li><li><b>5 days</b> typical delivery</li><li><b>2</b> revision rounds included</li></ul>
+</div>
+</header>
+
+<section class="band" id="work">
+<div class="in">
+<div class="head"><h2>Selected work</h2><p>Every piece below runs live in your browser. Hover to preview, click to watch full screen. The brands shown are invented for these samples.</p></div>
+<div class="filters" role="group" aria-label="Filter work"><button class="on" data-f="all">All</button><button data-f="Film">Films</button><button data-f="Logo">Logo reveals</button><button data-f="WebGL">WebGL and 3D</button></div>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<section class="band" id="fit">
+<div class="in two">
+<div><h2>Made for products that need to be seen</h2><p>Most of my clients have a product that works and a launch, a Product Hunt day or an ad budget coming up. They need motion that makes people stop scrolling, without hiring a studio.</p></div>
+<ul class="ticks">
+<li><b>SaaS and apps:</b> launch films, feature explainers, App Store previews.</li>
+<li><b>Hardware and DTC brands:</b> 3D product heroes and short social ads.</li>
+<li><b>Creators and agencies:</b> logo stings, intros and title sequences.</li>
+<li><b>Web teams:</b> shader and Three.js hero sections, tuned for phones.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="services">
+<div class="in">
+<div class="head"><h2>Packages</h2><p>Fixed prices, licensed music and source files on every order. Custom quotes for anything bigger.</p></div>
+<div class="svc" id="svc"></div>
+</div>
+</section>
+
+<section class="band" id="process">
+<div class="in">
+<div class="head"><h2>From brief to file in five steps</h2><p>A typical 30 second film, from your brief to the final file.</p></div>
+<div class="steps" id="steps"></div>
+</div>
+</section>
+
+<section class="band" id="contact">
+<div class="in two">
+<div>
+<h2>Have a product, a logo or a launch to animate?</h2>
+<p>Tell me what you're launching and when. You'll get a style frame before any animation starts, so you see the look before you commit.</p>
+<p class="mute" id="where"></p>
+<div class="btns" id="contactBtns"></div>
+</div>
+<form id="brief" class="brief">
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Product or company<input name="product" required></label>
+<label>What do you need?
+<select name="need"><option>Logo reveal</option><option>Product or promo film</option><option>Explainer or case study film</option><option>WebGL or 3D hero section</option><option>Not sure yet</option></select></label>
+<label>Launch date or deadline<input name="date" placeholder="For example, 15 January"></label>
+<label>Anything else<textarea name="notes" rows="3" placeholder="Links to your site, a reference you like, budget"></textarea></label>
+<button class="btn solid" type="submit">Write the email</button>
+<p class="mute small" id="briefNote">This opens your email app with the brief filled in. Nothing is sent until you press send.</p>
+</form>
+</div>
+</section>
+
+<footer class="band"><div class="in foot"><p>© <span id="yr"></span> MuhammadAiez. Work samples use invented brands.</p><p id="footLinks"></p></div></footer>
+
+<div id="player" class="player" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden>
+<div class="pbar"><b id="pTitle"></b><span id="pDesc" class="mute"></span><a id="pOpen" class="pbtn" target="_blank" rel="noopener">Open in new tab</a><button id="pClose" class="pbtn" aria-label="Close player">Close</button></div>
+<iframe id="pFrame" title="Work sample" allow="autoplay; fullscreen" loading="lazy"></iframe>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

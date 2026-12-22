@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tallyfold case study film</title>
+<meta name="claude:search" content="A 30-second motion graphics case study film for an invented data platform called Tallyfold, played in the page. Five data sources stream into one hub, quality checks tick off, a clock shows refreshes twice a day, and bars compare a 5-week launch with the usual 12 to 18 weeks before an end card. Has play, pause and a scrub bar. Like a B2B SaaS explainer or product promo video.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060b1c;--ink:#eef2ff;--mute:#9aa6cc;--acc:#3df2c4;--line:#ffffff1c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;padding:14px max(4vw,16px);border-bottom:1px solid var(--line)}
+h1{font:700 18px 'Space Grotesk',sans-serif;margin:0;margin-right:auto}
+small{color:var(--mute);font-size:13px}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;min-height:0}
+#frame{position:relative;aspect-ratio:16/9;width:min(100%,calc((100vh - 170px)*16/9));background:#000;box-shadow:0 30px 120px #3df2c41a}
+canvas{display:block;width:100%;height:100%}
+.bar{display:flex;gap:14px;align-items:center;padding:12px max(4vw,16px) 18px;border-top:1px solid var(--line)}
+button{background:var(--acc);color:#03140f;border:0;border-radius:999px;font:700 14px 'Space Grotesk',sans-serif;min-height:44px;min-width:90px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+input[type=range]{flex:1;accent-color:var(--acc);min-height:44px}
+#time{font:500 14px 'Space Grotesk',sans-serif;color:var(--mute);min-width:84px;text-align:right}
+</style>
+</head>
+<body>
+<header><h1>Tallyfold case study film, 30 s</h1><small>Tallyfold and its figures are invented for this sample</small></header>
+<main><div id="frame"><canvas id="c"></canvas></div></main>
+<div class="bar"><button id="pp">Pause</button><input id="seek" type="range" min="0" max="30" step="0.01" value="0" aria-label="Scrub timeline"><span id="time">0:00 / 0:30</span></div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),seek=document.getElementById('seek'),pp=document.getElementById('pp'),tm=document.getElementById('time');
+const D=30;let W,H,dpr,t=0,last=performance.now(),playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!playing){t=26;pp.textContent='Play'}
+const cl=v=>Math.max(0,Math.min(1,v)),sg=(x,a,b)=>cl((x-a)/(b-a)),eo=x=>1-(1-x)**3,eio=x=>x<.5?4*x*x*x:1-((-2*x+2)**3)/2;
+const C={teal:'#3df2c4',blue:'#4d7cff',ink:'#eef2ff',mute:'#7f8bb3',bg:'#060b1c'};
+const srcs=['CRM','Billing','Web analytics','Warehouse','Support'];
+function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=cv.width=r.width*dpr;H=cv.height=r.height*dpr}
+const u=v=>v*W/1000;
+function txt(s,x,y,sz,w,col,a,al){cx.save();cx.globalAlpha=a;cx.fillStyle=col;cx.font=`${w} ${u(sz)}px ${w>=600?"'Space Grotesk'":'Inter'},sans-serif`;cx.textAlign=al||'center';cx.textBaseline='middle';cx.fillText(s,x,y);cx.restore()}
+function rr(x,y,w,h,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h)}
+function grid(a){cx.save();cx.strokeStyle=`rgba(77,124,255,${0.08*a})`;cx.lineWidth=1;for(let x=0;x<W;x+=u(40)){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke()}for(let y=0;y<H;y+=u(40)){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}cx.restore()}
+const hub=()=>[W*0.62,H*0.5];
+function srcPos(i){return[W*0.17,H*(0.2+i*0.15)]}
+function flow(t,a){
+ const [hx,hy]=hub();
+ srcs.forEach((s,i)=>{
+  const p=eo(sg(t,2+i*0.35,3+i*0.35)),[sx,sy]=srcPos(i);if(p<=0)return;
+  cx.save();cx.globalAlpha=a*p;rr(sx-u(80)-u(20)*(1-p),sy-u(22),u(160),u(44),u(10));cx.fillStyle='#0d1736';cx.fill();cx.strokeStyle='#2a3a70';cx.stroke();cx.restore();
+  txt(s,sx-u(20)*(1-p),sy,15,600,C.ink,a*p);
+  const lp=sg(t,3.4+i*0.3,5+i*0.3);if(lp<=0)return;
+  const c1=[sx+u(180),sy],c2=[hx-u(160),hy];
+  cx.save();cx.globalAlpha=a;cx.strokeStyle='#1d2b5c';cx.lineWidth=u(2);cx.beginPath();cx.moveTo(sx+u(80),sy);cx.bezierCurveTo(c1[0],c1[1],c2[0],c2[1],hx-u(70),hy);cx.stroke();cx.restore();
+  for(let k=0;k<6;k++){const q=((t*0.5+k/6+i*0.13)%1)*lp;const B=(a0,a1,a2,a3)=>(1-q)**3*a0+3*(1-q)**2*q*a1+3*(1-q)*q*q*a2+q**3*a3;
+   const x=B(sx+u(80),c1[0],c2[0],hx-u(70)),y=B(sy,c1[1],c2[1],hy);cx.save();cx.globalAlpha=a*lp;cx.fillStyle=i%2?C.teal:C.blue;cx.shadowColor=cx.fillStyle;cx.shadowBlur=u(10);cx.beginPath();cx.arc(x,y,u(3.2),0,7);cx.fill();cx.restore()}
+ });
+ const hp=eo(sg(t,4,5.2));if(hp>0){cx.save();cx.globalAlpha=a*hp;const r=u(70)*hp;const g=cx.createRadialGradient(hx,hy,0,hx,hy,r*1.8);g.addColorStop(0,'rgba(61,242,196,.35)');g.addColorStop(1,'rgba(61,242,196,0)');cx.fillStyle=g;cx.fillRect(hx-r*2,hy-r*2,r*4,r*4);
+  cx.beginPath();cx.arc(hx,hy,r,0,7);cx.fillStyle='#0b1a3c';cx.fill();cx.lineWidth=u(3);cx.strokeStyle=C.teal;cx.stroke();cx.restore();txt('Tallyfold',hx,hy-u(8),20,700,C.ink,a*hp);txt('one source of truth',hx,hy+u(18),12,400,C.mute,a*hp)}
+}
+function checks(t,a){
+ const items=['Schema validated','Duplicates removed','Totals reconciled','Freshness checked'];const x=W*0.12,y0=H*0.3;
+ txt('Every load is checked',W*0.12,H*0.17,34,700,C.ink,a,'left');
+ items.forEach((s,i)=>{const p=sg(t,9.6+i*0.6,10.2+i*0.6),y=y0+i*u(62);if(p<=0)return;
+  cx.save();cx.globalAlpha=a*eo(p);rr(x,y,u(420),u(46),u(10));cx.fillStyle='#0d1736';cx.fill();
+  cx.beginPath();cx.arc(x+u(26),y+u(23),u(12),0,7);cx.fillStyle=p>.6?C.teal:'#1d2b5c';cx.fill();
+  if(p>.6){cx.strokeStyle='#03140f';cx.lineWidth=u(3);cx.beginPath();cx.moveTo(x+u(20),y+u(23));cx.lineTo(x+u(25),y+u(28));cx.lineTo(x+u(33),y+u(18));cx.stroke()}cx.restore();
+  txt(s,x+u(52),y+u(23),17,400,C.ink,a*eo(p),'left')});
+ const cxp=W*0.76,cyp=H*0.52,R=u(120),cp=sg(t,10,16);
+ cx.save();cx.globalAlpha=a;cx.lineWidth=u(10);cx.strokeStyle='#14214a';cx.beginPath();cx.arc(cxp,cyp,R,0,7);cx.stroke();
+ [6,18].forEach(hr=>{const an=hr/24*Math.PI*2-Math.PI/2;cx.fillStyle=C.teal;cx.beginPath();cx.arc(cxp+Math.cos(an)*R,cyp+Math.sin(an)*R,u(9),0,7);cx.fill()});
+ const an=cp*Math.PI*4-Math.PI/2;cx.strokeStyle=C.ink;cx.lineWidth=u(4);cx.beginPath();cx.moveTo(cxp,cyp);cx.lineTo(cxp+Math.cos(an)*R*0.8,cyp+Math.sin(an)*R*0.8);cx.stroke();cx.restore();
+ txt('Refreshed at 6:00 and 18:00',cxp,cyp+R+u(44),16,600,C.ink,a);txt('twice a day, automatically',cxp,cyp+R+u(70),13,400,C.mute,a);
+}
+function race(t,a){
+ txt('First reports live in',W*0.5,H*0.16,22,400,C.mute,a);
+ const rows=[['Typical build','12 to 18 weeks',18,'#2a3a70'],['With Tallyfold','5 weeks',5,C.teal]];
+ rows.forEach(([n,l,v,col],i)=>{const p=eio(sg(t,17+i*0.8,19.5+i*0.8)),y=H*(0.34+i*0.2),x=W*0.18,w=W*0.64*(v/18)*p;
+  txt(n,x,y-u(26),15,600,C.ink,a,'left');cx.save();cx.globalAlpha=a;rr(x,y-u(10),W*0.64,u(26),u(13));cx.fillStyle='#0d1736';cx.fill();
+  if(w>0){rr(x,y-u(10),w,u(26),u(13));cx.fillStyle=col;cx.fill()}cx.restore();txt(l,x+Math.max(w,u(10))+u(14),y+u(3),15,600,i?C.teal:C.mute,a*sg(t,19+i*0.8,19.6+i*0.8),'left')});
+ const big=sg(t,20.6,21.6);txt('3x faster',W*0.5,H*0.8,56,700,C.teal,a*eo(big));
+}
+function end(t,a){
+ const p=eo(sg(t,25,26.4));const [hx,hy]=[W/2,H*0.44];
+ cx.save();cx.globalAlpha=a*p;cx.translate(hx,hy);cx.rotate((1-p)*-0.6);
+ for(let i=0;i<3;i++){cx.fillStyle=[C.teal,C.blue,'#8fb0ff'][i];rr(-u(28)+i*u(10),-u(28)+i*u(10),u(40),u(40),u(8));cx.fill()}cx.restore();
+ txt('Tallyfold',W/2,H*0.6,52,700,C.ink,a*p);txt('Your data, ready in weeks',W/2,H*0.69,17,400,C.mute,a*sg(t,26.2,27.2));
+}
+function render(t){
+ cx.fillStyle=C.bg;cx.fillRect(0,0,W,H);grid(1);
+ const iA=1-sg(t,1.6,2.2);if(iA>0){txt('How a consulting team shipped',W/2,H*0.42,20,400,C.mute,iA*sg(t,0.2,0.8));txt('a data platform in 5 weeks',W/2,H*0.52,40,700,C.ink,iA*sg(t,0.5,1.1))}
+ const fA=sg(t,1.8,2.2)*(1-sg(t,8.6,9.2));if(fA>0){flow(t,fA);txt('Five sources, one platform',W/2,H*0.08,22,700,C.ink,fA*sg(t,2,2.6))}
+ const cA=sg(t,9.2,9.6)*(1-sg(t,15.8,16.4));if(cA>0)checks(t,cA);
+ const rA=sg(t,16.4,16.8)*(1-sg(t,24,24.6));if(rA>0)race(t,rA);
+ const eA=sg(t,24.6,25)*(1-sg(t,29.4,30));if(eA>0)end(t,eA);
+}
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function loop(now){const dt=(now-last)/1000;last=now;if(playing){t+=dt;if(t>=D)t=0}render(t);seek.value=t;tm.textContent=fmt(t)+' / 0:30';requestAnimationFrame(loop)}
+pp.addEventListener('click',()=>{playing=!playing;pp.textContent=playing?'Pause':'Play'});
+seek.addEventListener('input',()=>{t=+seek.value});
+addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='INPUT'){e.preventDefault();pp.click()}});
+const ro=new ResizeObserver(size);ro.observe(cv);size();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

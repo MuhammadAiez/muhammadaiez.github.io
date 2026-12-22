@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orvo product hero</title>
+<meta name="claude:search" content="A landing page for an invented smart speaker called Orvo One, with a live 3D WebGL model in the hero that you drag to turn and recolour with fabric swatches. Soft studio lighting, a glowing light ring and a warm sand palette, followed by feature and spec sections and a footer. Like an interactive 3D product configurator or Three.js hero section.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe7dc,#16120f);--ink:light-dark(#1b1714,#f3ece2);--mute:light-dark(#6b6158,#b3a89b);--acc:#e2542b;--card:light-dark(#e5dacb,#221c17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+nav{display:flex;align-items:center;gap:24px;padding:18px max(5vw,16px)}
+.logo{font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.02em}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--mute);font-weight:600}
+#hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:24px;padding:0 max(5vw,16px) 40px;min-height:min(86vh,760px)}
+h1{font-size:clamp(40px,6vw,76px);line-height:1.02;margin:0 0 18px;letter-spacing:-.03em;font-weight:800}
+.lede{font-size:18px;color:var(--mute);max-width:42ch;margin:0 0 26px}
+#stage{position:relative;height:min(70vh,620px);cursor:grab;touch-action:pan-y}
+#stage:active{cursor:grabbing}
+#gl{width:100%;height:100%;display:block}
+#hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute)}
+.sw{display:flex;gap:12px;margin:0 0 22px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 2px #0000001a}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.price{font-size:28px;font-weight:800}
+.cta{background:var(--acc);color:#fff;border:0;border-radius:999px;font:800 16px Manrope,sans-serif;padding:0 28px;min-height:52px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#msg{font-size:14px;color:var(--mute);min-height:1.6em;margin-top:8px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1240px;margin:0 auto}
+.feat div{background:var(--card);border-radius:20px;padding:28px}
+.feat b{display:block;font-size:40px;line-height:1.05;letter-spacing:-.02em;color:var(--acc)}
+.feat h3{margin:10px 0 6px;font-size:20px}
+.feat p{margin:0;color:var(--mute)}
+.dark{background:#1b1714;color:#f3ece2}
+.dark h2{font-size:clamp(32px,4vw,52px);line-height:1.05;margin:0 0 24px;max-width:1240px;margin-inline:auto}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#ffffff22;max-width:1240px;margin:0 auto}
+.spec div{background:#1b1714;padding:22px}
+.spec small{display:block;color:#b3a89b;font-size:14px}
+.spec strong{font-size:22px}
+footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--mute);font-size:14px}
+@media(max-width:820px){#hero{grid-template-columns:minmax(0,1fr)}#stage{height:56vh;order:-1}.feat,.spec{grid-template-columns:repeat(2,minmax(0,1fr))}nav ul{display:none}}
+@media(max-width:480px){.feat{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#hero">orvo</a><ul><li><a href="#features">Sound</a></li><li><a href="#specs">Specs</a></li><li><a href="#hero">Buy</a></li></ul></nav>
+<section id="hero">
+<div>
+<h1>Room-filling sound, quietly designed.</h1>
+<p class="lede">Orvo One fills a room with warm 360° sound, and its light ring answers when you speak. Drag it to look around.</p>
+<div class="sw" id="sw" role="group" aria-label="Fabric colour"></div>
+<div class="row"><span class="price">$189</span><button class="cta" id="buy">Add to cart</button></div>
+<div id="msg" aria-live="polite">Colour: Sand</div>
+</div>
+<div id="stage"><canvas id="gl" aria-label="3D model of the Orvo One speaker"></canvas><span id="hint">Drag to turn</span></div>
+</section>
+<section class="band" id="features">
+<div class="feat">
+<div><b>360°</b><h3>Sound in every direction</h3><p>Three drivers aimed outward, so every seat in the room hears the same mix.</p></div>
+<div><b>14 h</b><h3>Battery off the base</h3><p>Lift it from the dock and carry it to the patio.</p></div>
+<div><b>1 ring</b><h3>Light that listens</h3><p>The ring glows when it hears you, and dims to nothing at night.</p></div>
+</div>
+</section>
+<section class="band dark" id="specs">
+<h2>Small enough for a shelf, big enough for a party.</h2>
+<div class="spec"><div><small>Height</small><strong>168 mm</strong></div><div><small>Weight</small><strong>1.1 kg</strong></div><div><small>Drivers</small><strong>3 + 1 woofer</strong></div><div><small>Connect</small><strong>Wi-Fi 6, BT 5.3</strong></div></div>
+</section>
+<footer><span>Orvo is an invented brand. This page is a WebGL design sample.</span><span>3D model built in code with Three.js</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script>
+{
+const cols=[['Sand','#d8c3a5'],['Clay','#c2603d'],['Sage','#8f9e84'],['Ink','#2b2d33']];
+const sw=document.getElementById('sw'),msg=document.getElementById('msg');
+sw.innerHTML=cols.map(([n,c],i)=>`<button style="background:${c}" aria-label="${n}" aria-pressed="${i===0}" data-i="${i}"></button>`).join('');
+document.getElementById('buy').addEventListener('click',()=>msg.textContent='This is a design sample, so nothing is added to a cart.');
+const stage=document.getElementById('stage'),canvas=document.getElementById('gl');
+if(window.THREE){
+const T=THREE,R=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(30,1,0.1,50);cam.position.set(0,1.1,7.2);cam.lookAt(0,0.9,0);
+// studio environment built in code
+const env=new T.Scene();env.add(new T.Mesh(new T.BoxGeometry(20,20,20),new T.MeshBasicMaterial({color:0x3a332c,side:T.BackSide})));
+[[0,6,0,8,0.2,8,6],[-6,2,2,0.2,4,6,3],[6,3,-1,0.2,3,3,2],[0,1,7,5,3,0.2,1.5]].forEach(([x,y,z,w,h,d,i])=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(i,i*0.95,i*0.9)}));m.position.set(x,y,z);env.add(m)});
+const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(env,0.04).texture;
+const key=new T.DirectionalLight(0xfff2e0,1.4);key.position.set(3,5,4);S.add(key);
+const g=new T.Group();S.add(g);
+// fabric body: rounded cylinder by lathe
+const prof=[];const r=0.95,h=1.75,b=0.22;
+for(let i=0;i<=8;i++){const a=-Math.PI/2+i/8*Math.PI/2;prof.push(new T.Vector2(r-b+Math.cos(a)*b,b+Math.sin(a)*b))}
+for(let i=0;i<=8;i++){const a=i/8*Math.PI/2;prof.push(new T.Vector2(r-b+Math.cos(a)*b,h-b+Math.sin(a)*b))}
+prof.unshift(new T.Vector2(0,0));
+const fabTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,256,256);
+ for(let y=0;y<256;y+=4)for(let k=0;k<256;k+=4){const v=110+((k/4+y/4)%2)*40+Math.random()*30;x.fillStyle=`rgb(${v},${v},${v})`;x.fillRect(k,y,3,3)}
+ const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(18,8);return t})();
+const fab=new T.MeshPhysicalMaterial({color:cols[0][1],roughness:0.95,sheen:1,sheenRoughness:0.6,sheenColor:new T.Color('#ffffff'),bumpMap:fabTex,bumpScale:0.012});
+const body=new T.Mesh(new T.LatheGeometry(prof.concat([new T.Vector2(0,h)]),96),fab);g.add(body);
+const cap=new T.Mesh(new T.CylinderGeometry(r-0.12,r-0.12,0.05,96),new T.MeshPhysicalMaterial({color:0x17181c,roughness:0.25,clearcoat:1,clearcoatRoughness:0.1,metalness:0.2}));cap.position.y=h+0.005;g.add(cap);
+const ringM=new T.MeshStandardMaterial({color:0x000000,emissive:new T.Color('#ff8a4d'),emissiveIntensity:1.6});
+const ring=new T.Mesh(new T.TorusGeometry(0.5,0.022,16,128),ringM);ring.rotation.x=Math.PI/2;ring.position.y=h+0.04;g.add(ring);
+const base=new T.Mesh(new T.CylinderGeometry(r*0.82,r*0.86,0.08,96),new T.MeshPhysicalMaterial({color:0x2a2622,roughness:0.4,metalness:0.6}));base.position.y=0.02;g.add(base);
+// contact shadow
+const sc=document.createElement('canvas');sc.width=sc.height=128;const sx=sc.getContext('2d');const gr=sx.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=gr;sx.fillRect(0,0,128,128);
+const sh=new T.Mesh(new T.PlaneGeometry(3.4,3.4),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-0.01;S.add(sh);
+g.rotation.y=-0.5;
+let target=new T.Color(cols[0][1]),rotV=0.004,drag=false,lx=0,ry=-0.5,tilt=0.06;
+sw.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;for(const x of sw.children)x.setAttribute('aria-pressed',x===bt);const [n,c]=cols[bt.dataset.i];target=new T.Color(c);msg.textContent='Colour: '+n});
+stage.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;rotV=(e.clientX-lx)*0.0009;ry+=(e.clientX-lx)*0.01;lx=e.clientX});
+stage.addEventListener('pointerup',()=>drag=false);
+function size(){const w=stage.clientWidth,hh=stage.clientHeight;R.setSize(w,hh,false);cam.aspect=w/hh;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let clock=0;
+function tick(){clock+=1/60;if(!drag&&!still){ry+=rotV;rotV+=(0.004-rotV)*0.02}
+ g.rotation.y+=(ry-g.rotation.y)*0.15;g.rotation.x=tilt;g.position.y=still?0:Math.sin(clock*1.2)*0.04;
+ fab.color.lerp(target,0.08);ringM.emissiveIntensity=1.2+Math.sin(clock*2.4)*0.5;
+ R.render(S,cam);requestAnimationFrame(tick)}
+tick();
+}else{document.getElementById('hint').textContent='3D preview could not load here.'}
+}
+</script>
+</body>
+</html>

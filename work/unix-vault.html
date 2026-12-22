@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>UNIX VAULT</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--g:#00ff9c;--bg:#000308;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#live{position:absolute;background:var(--bg);overflow:hidden;color:var(--g);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#ty{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:calc(var(--u)*3.2);letter-spacing:.06em;text-shadow:0 0 14px var(--g);white-space:pre;display:none}
+#cur{display:inline-block;width:.55em;height:1.05em;background:var(--g);vertical-align:-.16em;margin-left:.1em;box-shadow:0 0 14px var(--g)}
+.wm{position:absolute;left:0;right:0;text-align:center;opacity:0;text-shadow:0 0 18px rgba(0,255,156,.45)}
+#w1{top:72%;font-size:calc(var(--u)*3.6);letter-spacing:.62em;text-indent:.62em;font-weight:600}
+#w2{top:81%;font-size:calc(var(--u)*1.35);letter-spacing:.6em;text-indent:.6em}
+#hud{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:36px;display:flex;align-items:center;gap:2.4em;padding:0 24px;font:10px ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.28em;color:rgba(232,238,244,.6);opacity:0;white-space:nowrap}
+#rec{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-right:1em;vertical-align:1px}
+#rp{margin-left:auto;font:inherit;letter-spacing:inherit;color:inherit;background:none;border:1px solid rgba(232,238,244,.35);border-radius:99px;padding:6px 16px;cursor:pointer;opacity:0;pointer-events:none}
+@media(max-width:640px){#hud{gap:1.2em;padding:0 12px;letter-spacing:.14em}#act{display:none}}
+</style></head><body>
+<div id="live"><canvas id="c"></canvas>
+<div id="ty"><span id="tt"></span><span id="cur"></span></div>
+<div class="wm" id="w1">UNIX VAULT</div><div class="wm" id="w2">FIVE HUNDRED COMMANDS</div></div>
+<div id="hud"><span><i id="rec"></i>REC</span><span id="tc">00:00:00:00</span><span id="act">ACT I · SIGNAL</span><span id="cnt">000 / 500</span><button id="rp">REPLAY</button></div>
+<script>
+const C=`ls grep sed awk ssh rsync dd systemd-analyze cat find
+xargs sort uniq cut tr wc head tail tee diff
+patch tar gzip gunzip bzip2 xz zip unzip zcat bzcat
+cp mv rm mkdir rmdir touch ln chmod chown chgrp
+stat file du df mount umount lsblk blkid fdisk parted
+mkfs fsck tune2fs resize2fs mkswap swapon swapoff sync losetup partprobe
+ps top htop kill killall pkill pgrep nice renice nohup
+jobs bg fg wait sleep watch timeout time at crontab
+batch systemctl journalctl service chkconfig init telinit shutdown reboot halt
+poweroff uptime w who whoami id groups last lastlog users
+uname hostname hostnamectl dmesg lscpu lsmod modprobe insmod rmmod depmod
+lspci lsusb lshw dmidecode hdparm smartctl sensors free vmstat iostat
+mpstat sar netstat ss ip ifconfig route arp ping traceroute
+tracepath mtr nslookup dig host whois curl wget scp sftp
+ftp telnet nc ncat nmap tcpdump iptables nft ufw firewall-cmd
+ssh-keygen ssh-copy-id ssh-agent ssh-add sshd gpg openssl sudo su passwd
+useradd userdel usermod groupadd groupdel groupmod chage visudo adduser deluser
+apt apt-get apt-cache dpkg yum dnf rpm zypper pacman snap
+flatpak brew make gcc g++ cc ld as ar nm
+objdump strip ldd gdb strace ltrace valgrind perf python3 pip
+perl ruby node npm go cargo rustc java javac git
+svn hg vim vi nano emacs ed ex less more
+man info whatis whereis which type alias unalias export unset
+env printenv set echo printf read test expr let declare
+local source exec eval trap exit return break continue shift
+getopts history fc clear reset tput stty tty script screen
+tmux byobu logout basename dirname realpath readlink pwd cd pushd
+popd dirs tree locate updatedb plocate fd rg fzf bat
+exa eza ack ag egrep fgrep zgrep zless zmore zdiff
+cmp comm join paste split csplit fold fmt pr nl
+tac rev shuf seq yes factor numfmt expand unexpand column
+od xxd hexdump strings iconv dos2unix unix2dos base64 base32 md5sum
+sha1sum sha256sum sha512sum cksum sum b2sum shasum crc32 sha224sum sha384sum
+date cal ncal timedatectl hwclock ntpdate chronyc ntpq tzselect zdump
+lsof fuser pstree pidof pmap ipcs ipcrm ulimit prlimit taskset
+chrt ionice cpulimit cgcreate cgexec unshare nsenter chroot setsid disown
+docker podman kubectl helm kind minikube buildah skopeo lxc lxd
+virsh qemu-img qemu-system-x86_64 vagrant terraform ansible packer nomad consul vault
+mysql psql sqlite3 mongosh redis-cli mysqldump pg_dump pg_restore mysqladmin pg_ctl
+nginx apache2 httpd apachectl certbot logrotate rsyslogd syslog-ng logger lnav
+bc dc units gawk mawk nawk jq yq xmllint mlr
+envsubst gettext msgfmt xgettext m4 cpp autoconf automake libtool pkg-config
+cmake ninja meson bazel gradle mvn ant ccache distcc ctags
+cscope gprof gcov lcov clang clang-format clang-tidy lldb nasm yasm
+tcsh csh ksh zsh bash dash fish sh rbash busybox
+mail mailx sendmail postfix mutt msmtp fetchmail procmail wall write
+mesg talk finger chfn chsh newgrp sg getent getfacl setfacl
+chattr lsattr setcap getcap setfattr getfattr restorecon chcon semanage sestatus
+aa-status apparmor_parser auditctl ausearch aureport fail2ban-client rkhunter chkrootkit lynis clamscan
+freshclam logwatch aide ssh-keyscan tcpflow ngrep iftop nethogs nload vnstat`.trim().split(/\s+/),N=C.length;
+const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),live=$('live');
+const S=v=>(v=v<0?0:v>1?1:v)*v*(3-2*v),pad=(n,l=2)=>String(n).padStart(l,'0');
+let sd=7;const rnd=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const nz=v=>(Math.sin(v*1.7)+Math.sin(v*2.9+1.3)+Math.sin(v*4.3+2.1))/3;
+/* one bake per command, cached: no fillText in the hot loop */
+const SP=C.map(c=>{const o=document.createElement('canvas'),q=o.getContext('2d'),F='600 34px ui-monospace,"SF Mono",Menlo,Consolas,monospace',ls=()=>{q.font=F;if('letterSpacing' in q)q.letterSpacing='1.5px'};ls();const w=Math.ceil(q.measureText(c).width)+12;o.width=w;o.height=48;ls();q.fillStyle='#00ff9c';q.textBaseline='middle';q.fillText(c,6,25);return o});
+/* the number 500, sampled into exactly N points */
+const G5=(()=>{const o=document.createElement('canvas');o.width=620;o.height=300;const q=o.getContext('2d');q.font='800 290px Helvetica,Arial,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillStyle='#fff';q.fillText('500',310,160);const d=q.getImageData(0,0,620,300).data;let p;
+for(let s=16;s>2;s--){p=[];for(let y=0;y<300;y+=s)for(let a=0;a<620;a+=s)if(d[(y*620+a)*4+3]>128)p.push([a,y]);if(p.length>=N)break}
+for(let i=p.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+return p.slice(0,N).map(v=>[(v[0]-310)*.0158,-(v[1]-160)*.0158+.8])})();
+const P=new Float32Array(N*3),V=new Float32Array(N*3),T=new Float32Array(N*3),AP=new Float32Array(N),R1=[],R2=[],CL=[],ord=[],Z=new Float32Array(N),SX=new Float32Array(N),SY=new Float32Array(N),SC=new Float32Array(N),AL=new Float32Array(N);
+const B3=[[-1.55,.25,0],[.1,-.45,.5],[1.5,.3,-.3]],TXT='unix --vault --reveal',DT=1/120,K0=.0029;
+const K=[[0,0,0,4.6,0],[13.5,0,0,4.6,0],[17,0,0,6.4,0],[20.5,.07,.03,6.4,0],[24.5,1.35,-.1,8.4,1.4],[25.5,1.38,-.35,8.6,0],[30,1.6,.2,9,0],[34.5,2,.5,12.5,0],[35.5,2,.5,12.5,0],[38.3,2,.25,1.6,0],[38.31,0,0,5.6,0],[999,0,0,5.6,0]];
+let W,H,dpr,f,mode,st,ph,fin,START,lg,cam,L={};
+const gc=document.createElement('canvas');gc.width=gc.height=160;const gq=gc.getContext('2d'),gd=gq.createImageData(160,160);
+function fit(){const vw=innerWidth,vh=innerHeight,w=Math.min(vw,vh*2.39),h=w/2.39;live.style.cssText=`left:${(vw-w)/2}px;top:${(vh-h)/2}px;width:${w}px;height:${h}px;--u:${h/100}px`;dpr=Math.min(devicePixelRatio||1,2);cv.width=W=Math.round(w*dpr);cv.height=H=Math.round(h*dpr);f=H*.9}
+function key(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1];let u=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0])));u=b[0]==38.3?u*u*u:S(u);return[1,2,3,4].map(j=>a[j]+(b[j]-a[j])*u)}
+function setT(i){const o=i*3,u=(i+.5)/N;let X,Y,Z;
+if(mode==0){if(i<3){const b=B3[i];X=b[0]+.07*Math.sin(st*.6+i*2);Y=b[1]+.05*Math.sin(st*.5+i*3);Z=b[2]}else{const b=CL[i];X=b[0]+.12*Math.sin(st*.4+i);Y=b[1]+.12*Math.sin(st*.37+i*1.7);Z=b[2]}}
+else if(mode==1){const a=i*2.39996,r=3.1*Math.sqrt(u);X=r*Math.cos(a);Y=r*Math.sin(a);Z=0}
+else if(mode==2){const s=i&1,v=(i>>1)/249,a=v*17.3+s*Math.PI;X=1.7*Math.cos(a);Y=(v-.5)*7;Z=1.7*Math.sin(a)}
+else if(mode==3){const a=((i*.7548776662)%1)*6.2832+ph,b=((i*.5698402910)%1)*6.2832,r=2.6+Math.cos(b);X=r*Math.cos(a);Y=Math.sin(b);Z=r*Math.sin(a)}
+else if(mode==4){const r=.4+5.6*Math.pow(u,.62),a=(i%3)*2.0944+r*.75+(R1[i]-.5)*.4+ph*2.2/(.6+r);X=r*Math.cos(a);Y=(R2[i]-.5)*.6*(1.15-r/7);Z=r*Math.sin(a)}
+else if(mode==5){X=Y=Z=0}else{const b=G5[i];X=b[0];Y=b[1];Z=0}
+T[o]=X;T[o+1]=Y;T[o+2]=Z}
+function init(){sd=20260;for(let i=0;i<N;i++){R1[i]=rnd();R2[i]=rnd();const a=rnd()*6.2832,b=Math.acos(2*rnd()-1),r=4.2*Math.cbrt(rnd());CL[i]=[r*Math.sin(b)*Math.cos(a),r*Math.cos(b),r*Math.sin(b)*Math.sin(a)]}
+mode=0;st=0;ph=0;fin=0;lg=0;L={};AP.fill(-1);V.fill(0);for(let i=0;i<N;i++)setT(i);P.set(T);cam={p:[0,0,4.6,0],v:[0,0,0,0]};
+$('ty').style.display='none';$('w1').style.opacity=$('w2').style.opacity=$('hud').style.opacity=$('rp').style.opacity=0;$('rp').style.pointerEvents='none';START=performance.now()}
+/* physics: bodies on springs (k=26, c=6.5), fixed-step integration, critically damped camera */
+function step(h){st+=h;const t=st;mode=t<17?0:t<20.5?1:t<24.5?2:t<30?3:t<35.5?4:t<38.3?5:6;
+if(mode==6&&!fin){fin=1;for(let i=0;i<N;i++){setT(i);for(let j=i*3;j<i*3+3;j++){P[j]=T[j]+(rnd()-.5)*.45;V[j]=0}}cam={p:[0,0,5.6,0],v:[0,0,0,0]}}
+if(t>24.5)ph+=.16*(1-S((t-33.6)/1.4))*h;
+let k=26,c=6.5;if(mode==0){k=4;c=4}else if(mode==5){const u=(t-35.5)/2.8;k=26+220*u*u}
+for(let i=0;i<N;i++){setT(i);for(let j=i*3;j<i*3+3;j++){V[j]+=(k*(T[j]-P[j])-c*V[j])*h;P[j]+=V[j]*h}}
+const q=key(t),kk=14,cc=2*Math.sqrt(kk);for(let j=0;j<4;j++){cam.v[j]+=(kk*(q[j]-cam.p[j])-cc*cam.v[j])*h;cam.p[j]+=cam.v[j]*h}}
+const cnt=t=>t<5.6?0:t<6.4?1:t<7.2?2:t<13.5?3:3+Math.round(497*S((t-13.5)/3.5));
+function draw(t){
+g.globalCompositeOperation='source-over';g.globalAlpha=1;g.filter='none';
+const gr=g.createRadialGradient(W/2,H/2,H*.2,W/2,H/2,W*.62);gr.addColorStop(0,'#000308');gr.addColorStop(1,'#000102');g.fillStyle=gr;g.fillRect(0,0,W,H);
+const cy=Math.cos(cam.p[0]),sy=Math.sin(cam.p[0]),cp=Math.cos(cam.p[1]),sp=Math.sin(cam.p[1]),D=cam.p[2],cY=cam.p[3];
+let sa=0;if(t>=35.5&&t<38.3)sa=16*Math.pow((t-35.5)/2.8,2);else if(t>5.5&&t<43)sa=.6;
+const shx=sa*dpr*nz(t*8.3),shy=sa*dpr*nz(t*8.3+47),n=cnt(t);let m=0;
+for(let i=0;i<n;i++){const o=i*3;if(AP[i]<0)AP[i]=t;
+const px=P[o],py=P[o+1],pz=P[o+2],x1=px*cy+pz*sy,z1=-px*sy+pz*cy,y2=py*cp-z1*sp-cY,z2=py*sp+z1*cp+D;
+if(z2<.35)continue;const s=f/z2,sx=W/2+x1*s+shx,sy2=H/2-y2*s+shy;
+if(sx<-160||sx>W+160||sy2<-60||sy2>H+60)continue;
+const ra=Math.min(1,(t-AP[i])/.7),mu=mode>=6?.85:(i<3?1+1.4*(1-S((t-13.5)/3.5)):1);
+let sc=K0*s*mu;if(sc>3.2)sc=3.2;
+Z[i]=z2;SX[i]=sx;SY[i]=sy2;SC[i]=sc;AL[i]=ra*ra*(3-2*ra)*Math.min(1,Math.max(.06,1-(z2-D)/(D*.9)));ord[m++]=i}
+ord.length=m;ord.sort((a,b)=>Z[b]-Z[a]);
+g.globalCompositeOperation='lighter';
+for(const i of ord){const a=AL[i],o=SP[i],w=o.width*SC[i],h=o.height*SC[i];if(a<.02||h<2.5)continue;g.globalAlpha=a;g.drawImage(o,SX[i]-w/2,SY[i]-h/2,w,h)}
+/* post 1: bloom */
+g.globalAlpha=.35;g.globalCompositeOperation='screen';g.filter=`blur(${18*dpr}px)`;g.drawImage(cv,0,0);g.filter='none';
+/* post 2: grain, 20fps */
+if(t-lg>=.05){lg=t;for(let i=0;i<gd.data.length;i+=4){gd.data[i]=gd.data[i+1]=gd.data[i+2]=Math.random()*255;gd.data[i+3]=255}gq.putImageData(gd,0,0)}
+g.globalCompositeOperation='lighter';g.globalAlpha=.05;g.fillStyle=g.createPattern(gc,'repeat');g.fillRect(0,0,W,H);
+/* viewfinder */
+g.globalCompositeOperation='source-over';
+if(t>=1.5){g.globalAlpha=S((t-1.5)/1);g.strokeStyle='rgba(232,238,244,.4)';g.lineWidth=dpr;const e=H*.07,s=7*dpr;g.beginPath();for(const[a,b]of[[e,e],[W-e,e],[e,H-e],[W-e,H-e]]){g.moveTo(a-s,b);g.lineTo(a+s,b);g.moveTo(a,b-s);g.lineTo(a,b+s)}g.stroke()}
+/* flashes */
+let fa=0;if(t>=4.9&&t<5.5)fa=Math.pow(1-(t-4.9)/.6,2.2);else if(t>=37.85&&t<38.3)fa=Math.pow((t-37.85)/.45,3);else if(t>=38.3&&t<39.1)fa=Math.pow(1-(t-38.3)/.8,2);
+if(fa>0){g.globalAlpha=fa;g.fillStyle='#fff';g.fillRect(0,0,W,H)}}
+function ui(t){const set=(id,v)=>{if(L[id]!==v){L[id]=v;$(id).textContent=v}};
+const fr=Math.floor(t*24),s=Math.floor(fr/24);set('tc',`00:${pad(Math.floor(s/60))}:${pad(s%60)}:${pad(fr%24)}`);
+set('act',t<13.5?'ACT I · SIGNAL':t<24.5?'ACT II · PATTERN':t<35.5?'ACT III · MOTION':'ACT IV · THE VAULT');set('cnt',`${pad(cnt(t),3)} / 500`);
+$('hud').style.opacity=S((t-1.5)/1);$('rec').style.opacity=.45+.55*(.5+.5*Math.sin(t*3.1));
+const ty=$('ty'),on=t>=1.5&&t<4.9;ty.style.display=on?'block':'none';
+if(on){const k=t<3.2?0:Math.min(TXT.length,Math.floor((t-3.2)/.055)+1);set('tt',TXT.slice(0,k));$('cur').style.opacity=(k>0&&k<TXT.length)||Math.floor((t-1.5)*1.8)%2==0?1:0}
+$('w1').style.opacity=S((t-40)/1.6);$('w2').style.opacity=.6*S((t-41.6)/1.4);
+const r=S(t-44);$('rp').style.opacity=r;$('rp').style.pointerEvents=t>44.3?'auto':'none'}
+function loop(){const t=(performance.now()-START)/1000;while(st+DT<=t)step(DT);draw(t);ui(t);requestAnimationFrame(loop)}
+$('rp').onclick=init;addEventListener('keydown',e=>{if(e.key=='r'||e.key=='R')init()});addEventListener('resize',fit);
+fit();init();requestAnimationFrame(loop);
+</script></body></html>
