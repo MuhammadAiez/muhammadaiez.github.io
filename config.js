@@ -4,7 +4,7 @@ window.SITE = {
   owner: "Muhammad Aiez",
   // The address clients write to. Leave empty to hide the email button
   // and send people to the GitHub profile instead.
-  email: "",
+  email: "aiezrajpoot@gmail.com",
   github: "https://github.com/MuhammadAiez",
   // Optional extra links, shown in the footer. Example: ["LinkedIn", "https://..."]
   links: [],
