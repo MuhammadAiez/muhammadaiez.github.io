@@ -18,7 +18,7 @@ Plain HTML, CSS and JavaScript with no build step.
 
 ## Send someone their own version
 
-The address carries the piece, the colours (0 Signal, 1 Lagoon, 2 Citrus, 3 Velvet) and the name, up to 12 letters, with `-` for a space:
+The address carries the piece, the colours (0 Signal, 1 Lagoon, 2 Citrus, 3 Velvet) and the name, up to 16 letters, with `-` for a space:
 
 - Film: `/#app-0-Name`, or `web`, `box`, `game` in place of `app`
 - 3D piece: `/#keys-0-Name`, or `foil`, `can`, `card`, `scent`, `sound`, `silk`, `clock`, `toys`, `street`

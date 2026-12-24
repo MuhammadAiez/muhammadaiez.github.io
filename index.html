@@ -72,7 +72,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
       <p>I'm Muhammad Aiez, a motion designer who draws films in code. This one is being drawn right now, for whatever name you give it. Yours would be built around your real product.</p>
       <div>
         <label for="name">Your product's name</label>
-        <input id="name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Up to 12 letters">
+        <input id="name" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Up to 16 letters">
         <fieldset><legend>What is it?</legend><div class="row" id="kinds"></div></fieldset>
         <fieldset><legend>Colours</legend><div class="row" id="looks"></div></fieldset>
         <div class="row" style="margin-top:18px"><button id="link" hidden>Copy a link to this film</button></div>
@@ -262,7 +262,7 @@ function paint() {
 }
 const jump = T => { st.T = T; score.seek(T); };
 const mark = () => { if (/^[A-Za-z0-9 ]+$/.test(st.name)) try { history.replaceState(null, '', `#${st.deep || st.kind}-${st.look}-${st.name.trim().replace(/ +/g, '-')}`); } catch {} };
-function read() { const m = /^#([a-z]+)-([0-3])-([A-Za-z0-9-]{1,12})$/.exec(location.hash); if (!m) return; const n = PIECE_LIST.findIndex(q => q[0] === m[1]); if (n < 0 && !KINDS[m[1]]) return; if (n < 0) st.kind = m[1]; else { pick(n, true); setTimeout(() => $('work').scrollIntoView(), 60); } st.look = +m[2]; st.name = m[3].replace(/-/g, ' '); $('name').value = st.name; paint(); }
+function read() { const m = /^#([a-z]+)-([0-3])-([A-Za-z0-9-]{1,16})$/.exec(location.hash); if (!m) return; const n = PIECE_LIST.findIndex(q => q[0] === m[1]); if (n < 0 && !KINDS[m[1]]) return; if (n < 0) st.kind = m[1]; else { pick(n, true); setTimeout(() => $('work').scrollIntoView(), 60); } st.look = +m[2]; st.name = m[3].replace(/-/g, ' '); $('name').value = st.name; paint(); }
 $('name').oninput = e => { const v = e.target.value.replace(/\s+/g, ' ').trim(); st.name = v || 'Aiez'; st.deep = ''; jump(still ? 5.35 : 2.9); mark(); paint(); relab(); };
 $('kinds').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; st.deep = ''; st.kind = b.dataset.k; jump(still ? 8.4 : 6.7); mark(); paint(); };
 $('looks').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; st.look = +b.dataset.l; mark(); paint(); relab(); };
