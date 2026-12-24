@@ -1,42 +1,36 @@
-# Aiez · motion lab
+# Aiez motion lab
 
-The portfolio site of Muhammad Aiez ([MuhammadAiez](https://github.com/MuhammadAiez)): motion graphics, launch films and WebGL hero sections, written in code. Every sample runs live in the browser.
+The portfolio of Muhammad Aiez ([MuhammadAiez](https://github.com/MuhammadAiez)). Type a product's name and the page becomes a 24 second launch film starring it, followed by ten 3D pieces you can touch.
 
-It is plain HTML, CSS and JavaScript with no build step, so any static host can serve it.
+Plain HTML, CSS and JavaScript with no build step.
 
 ## What's here
 
 | Path | What it is |
 | --- | --- |
-| `index.html`, `styles.css`, `main.js` | The site: hero, work grid with hover previews and a full-screen player, packages, process, brief form |
-| `config.js` | Your contact settings (email, links). Edit this, nothing else, to change contact details |
-| `work/` | The 10 live samples, one self-contained HTML file each |
-| `scripts/check.mjs` | Checks every listed piece exists and that no real brand names slipped in. CI runs it on each push |
+| `index.html` | The site: film, 3D pieces, breakdown slider, timing demo, process, prices, brief form. The contact email, prices and terms are in this file |
+| `film.js` | The film engine: one Canvas 2D function that draws any moment, plus the score |
+| `lab.js` | The ten 3D pieces, in one list |
+| `media/` | Recordings shown before a piece loads, or where 3D can't run, plus the share picture |
+| `work/` | Ten earlier samples, one self-contained page each |
+| `vendor/three.min.js` | three.js r160 (MIT) |
+| `scripts/check.mjs` | Checks that every listed piece exists and no real brand names slipped in. Runs on each push |
+
+## Send someone their own version
+
+The address carries the piece, the colours (0 Signal, 1 Lagoon, 2 Citrus, 3 Velvet) and the name, up to 12 letters, with `-` for a space:
+
+- Film: `/#app-0-Name`, or `web`, `box`, `game` in place of `app`
+- 3D piece: `/#keys-0-Name`, or `foil`, `can`, `card`, `scent`, `sound`, `silk`, `clock`, `toys`, `street`
+
+Older links such as `/?w=tallyfold` still open that sample.
 
 ## Run it locally
 
 ```bash
-npx serve .
-# or
 python3 -m http.server 8080
 ```
 
-## Share one piece
-
-Add `?w=` and the piece's file name to the site address to open it straight in the player, for example `?w=orvo` for the 3D product hero or `?w=tallyfold` for the SaaS film. Handy in outreach messages: send each prospect the piece closest to their product.
-
-## Put it live
-
-**GitHub Pages (free, needs the repo public):** Settings → Pages → Source: Deploy from a branch → `main`, folder `/ (root)`. Because this repo is named `muhammadaiez.github.io`, the site appears at `https://muhammadaiez.github.io`.
-
-**Vercel or Netlify (works with a private repo):** import the repo, framework preset "Other", no build command, output directory `.`.
-
-## Add a piece
-
-1. Save the piece as `work/<name>.html` (one self-contained page).
-2. Add a line for it to the `work` list at the top of `main.js`.
-3. Run `node scripts/check.mjs`.
-
 ## License
 
-The site code is MIT licensed, © 2026 MuhammadAiez. The animation samples in `work/` are portfolio pieces, © 2026 MuhammadAiez, all rights reserved. All brands in the samples are invented.
+The site code is MIT licensed, © 2026 MuhammadAiez. The samples and media are portfolio pieces, © 2026 MuhammadAiez, all rights reserved. All brands in the samples are invented. three.js is MIT licensed by its authors.

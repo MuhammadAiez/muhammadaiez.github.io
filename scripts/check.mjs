@@ -1,24 +1,20 @@
-// Checks that every piece the page lists exists, is a full HTML page,
-// and that no file names a real brand the portfolio must not show.
+// Checks that every piece the page uses exists, that the linked samples are full
+// HTML pages, and that no file names a real brand the portfolio must not show.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-const main = readFileSync('main.js', 'utf8');
-const ids = [...main.matchAll(/^\s*\['([a-z-]+)', '/gm)].map(m => m[1]);
+const page = readFileSync('index.html', 'utf8'), labjs = readFileSync('lab.js', 'utf8');
+const live = [...labjs.matchAll(/^  \['([a-z]+)', '/gm)].map(m => m[1]);
+const linked = [...page.slice(page.indexOf("$('reel').innerHTML")).split('\n')[0].matchAll(/\['([a-z-]+)', '/g)].map(m => m[1]);
 let bad = 0;
 const fail = m => { console.error('FAIL', m); bad++; };
-if (ids.length < 6) fail(`only ${ids.length} pieces listed`);
-for (const id of ids) {
-  const f = `work/${id}.html`;
-  if (!existsSync(f)) { fail(`${f} missing`); continue; }
-  const s = readFileSync(f, 'utf8');
-  if (!/<!doctype html>/i.test(s.slice(0, 200))) fail(`${f} is not a full HTML page`);
-}
-const listed = new Set(ids.map(i => `${i}.html`));
-for (const f of readdirSync('work')) if (!listed.has(f)) fail(`work/${f} is not listed on the page`);
+if (live.length !== 10) fail(`${live.length} live pieces listed, expected 10`);
+if (linked.length !== 4) fail(`${linked.length} samples linked, expected 4`);
+for (const id of live) { if (!existsSync(`media/${id}.mp4`)) fail(`media/${id}.mp4 missing`); if (!new RegExp(`^    ${id}\\(name, L\\)`, 'm').test(labjs)) fail(`lab.js has no piece "${id}"`); }
+for (const id of linked) { if (!existsSync(`media/${id}.jpg`)) fail(`media/${id}.jpg missing`); if (!existsSync(`work/${id}.html`)) fail(`work/${id}.html missing`); }
+for (const f of readdirSync('work')) if (!/<!doctype html>/i.test(readFileSync(`work/${f}`, 'utf8').slice(0, 200))) fail(`work/${f} is not a full HTML page`);
 const banned = /\b(binance|coinbase|nike|adidas|anthropic|openai|google|microsoft|tesla)\b/i;
-for (const f of ['index.html', 'main.js', ...readdirSync('work').map(f => `work/${f}`)]) {
-  const s = readFileSync(f, 'utf8').replace(/fonts\.(googleapis|gstatic)\.com/g, '');
-  const m = s.match(banned); if (m) fail(`${f} mentions ${m[0]}`);
+for (const f of ['index.html', 'film.js', 'lab.js', ...readdirSync('work').map(f => `work/${f}`)]) {
+  const m = readFileSync(f, 'utf8').replace(/fonts\.(googleapis|gstatic)\.com/g, '').match(banned); if (m) fail(`${f} mentions ${m[0]}`);
 }
-for (const f of ['index.html', 'styles.css', 'main.js', 'config.js', 'favicon.svg']) if (!existsSync(f)) fail(`${f} missing`);
-console.log(bad ? `${bad} problem(s)` : `ok: ${ids.length} pieces`);
+for (const f of ['favicon.svg', 'vendor/three.min.js', 'media/share.jpg']) if (!existsSync(f)) fail(`${f} missing`);
+console.log(bad ? `${bad} problem(s)` : `ok: ${live.length} live pieces, ${linked.length} samples`);
 process.exit(bad ? 1 : 0);
