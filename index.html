@@ -88,7 +88,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 #roll{position:absolute;inset:0;margin:auto;width:104px;height:104px;padding:0;border:0;border-radius:50%;background:var(--c);color:var(--ink)}#roll svg{width:44px;height:44px;fill:currentColor;margin-left:7px}
 .says{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin-top:20px}.says>div{flex:1 1 320px}.says h3{font-size:clamp(22px,2.6vw,32px)}.says p{margin-top:6px}
 .says .btn{background:var(--c);color:var(--ink);border-color:var(--c)}
-.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:28px}
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:28px}
 .rack>*{display:block;padding:0;border:3px solid var(--paper);border-radius:18px;overflow:hidden;background:var(--paper);color:var(--ink);text-align:left;text-decoration:none;white-space:normal;transition:transform .45s cubic-bezier(.3,1.9,.5,1)}
 .rack>:hover{transform:translateY(-6px)}.rack>[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--ink)}
 .rack i{display:block;aspect-ratio:16/9;background:#000 center/cover}.rack span{display:block;padding:12px 14px 15px;font-size:14px;line-height:1.35;font-weight:500}.rack b{display:block;font-size:17px;margin-bottom:2px}
@@ -323,6 +323,8 @@ function drawFeel() {
 const FILMS = [
   ['sunkeep', 'Sunkeep', 'Perfume, 30 seconds', 'The last light of the day falls into the sea, and someone keeps it in a bottle.'],
   ['sixish', 'Sixish', 'App launch, 30 seconds', 'Six o\u2019clock, a fridge with nothing in it, and an app that finds dinner in what is left.'],
+  ['loopwell', 'Loopwell', 'Coffee shop, 45 seconds', 'One line that never lifts off the paper draws a whole morning, then shows what it was drawing all along.'],
+  ['wakenbell', 'Wakenbell', 'Game trailer, 30 seconds', 'The world has gone silent. A small kid with a very large bell goes out to wake the giants.'],
 ];
 const PAGES = [['omni', 'Omni', 'Brand film, 45 seconds'], ['tallyfold', 'Tallyfold', 'Explainer, 30 seconds']];
 const tallv = matchMedia('(orientation:portrait) and (max-width:700px)'); let reel = 0;
@@ -333,9 +335,10 @@ function show(i, go) {
 }
 function roll() { if (score.on) $('snd').click(); const v = $('reelv'); v.controls = true; $('roll').hidden = true; v.play().catch(() => { $('roll').hidden = false; }); }
 $('roll').onclick = roll; $('reelv').onended = () => { $('reelv').controls = false; $('reelv').load(); $('roll').hidden = false; };
-$('rack').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { show(+b.dataset.v, true); $('reelv').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); } };
+let picked = -9e3; // a film picked from the rack is still scrolling into view, so do not pause it yet
+$('rack').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { picked = performance.now(); show(+b.dataset.v, true); $('reelv').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); } };
 $('fwant').onclick = () => { $('what').value = 'A launch film'; st.wish = FILMS[reel][1]; own = false; write(); };
-new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) $('reelv').pause(); })).observe($('reelv'));
+new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && performance.now() - picked > 1500) $('reelv').pause(); })).observe($('reelv'));
 tallv.addEventListener('change', () => show(reel)); show(0);
 
 /* ---- work, prices ---- */
